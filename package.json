@@ -1,0 +1,56 @@
+{
+  "name": "tomcat-browser",
+  "displayName": "Tomcat Browser",
+  "description": "Open the active JSP file in VS Code's Simple Browser through a Tomcat URL.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leejiyoung01-cell/tomcat-browser.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tomcatBrowser.openCurrentPage",
+        "title": "Tomcat Browser: Open Current JSP Page"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tomcatBrowser.openCurrentPage",
+        "key": "ctrl+alt+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Tomcat Browser",
+      "properties": {
+        "tomcatBrowser.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "Tomcat server base URL."
+        },
+        "tomcatBrowser.contextPath": {
+          "type": "string",
+          "default": "",
+          "description": "Tomcat context path. Leave empty to use the workspace root folder name."
+        },
+        "tomcatBrowser.webappPath": {
+          "type": "string",
+          "default": "src/main/webapp",
+          "description": "Web application directory relative to the workspace root."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/url.test.js"
+  }
+}

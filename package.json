@@ -29,6 +29,15 @@
         "when": "editorTextFocus"
       }
     ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tomcatBrowser.openCurrentPage",
+          "when": "resourceExtname == .jsp && editorTextFocus",
+          "group": "navigation"
+        }
+      ]
+    },
     "configuration": {
       "title": "Tomcat Browser",
       "properties": {
@@ -51,6 +60,10 @@
     }
   },
   "scripts": {
-    "test": "node test/url.test.js"
+    "test": "node test/url.test.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.2"
   }
 }

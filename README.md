@@ -26,6 +26,22 @@ src/main/webapp/htmlcss/jquery02.jsp
 
 또는 명령 팔레트에서 `Tomcat Browser: Open Current JSP Page`를 실행합니다.
 
+## VSIX 패키징
+
+확장 프로그램을 VSIX 파일로 패키징하려면 다음 명령을 실행합니다.
+
+```bash
+npm install
+npm run package
+```
+
+실행이 끝나면 프로젝트 루트에 `tomcat-browser-0.1.0.vsix` 파일이 생성됩니다.
+생성된 VSIX는 다음 명령으로 설치할 수 있습니다.
+
+```bash
+code --install-extension tomcat-browser-0.1.0.vsix
+```
+
 ## 워크스페이스 오류가 발생할 때
 
 `워크스페이스를 먼저 열어야 합니다` 메시지가 나오면 Extension Development Host 창에서

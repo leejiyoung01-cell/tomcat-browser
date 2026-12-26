@@ -2,6 +2,12 @@
 
 현재 편집 중인 파일을 Tomcat URL로 변환해 VS Code의 Simple Browser에 여는 확장입니다.
 
+## 요구 사항
+
+- VS Code 1.80 이상
+- Tomcat 서버가 실행 중이어야 합니다(기본 `http://localhost:8080`).
+- 단축키: `Ctrl+Alt+T`
+
 ## 동작
 
 워크스페이스 루트의 `src/main/webapp` 아래 파일을 다음 URL로 엽니다.
@@ -17,6 +23,8 @@ src/main/webapp/htmlcss/jquery02.jsp
 → http://localhost:8080/testjsp/htmlcss/jquery02.jsp
 ```
 
+위 예시의 `testjsp`는 워크스페이스 루트 폴더명입니다. `tomcatBrowser.contextPath` 설정을 비워 두면 폴더명이 컨텍스트 경로로 사용되고, 값을 지정하면 그 값이 사용됩니다.
+
 ## 실행
 
 1. 이 폴더를 VS Code에서 엽니다.
@@ -25,6 +33,12 @@ src/main/webapp/htmlcss/jquery02.jsp
 4. JSP 파일을 열고 `Ctrl+Alt+T`를 누릅니다.
 
 또는 명령 팔레트에서 `Tomcat Browser: Open Current JSP Page`를 실행합니다.
+
+## 테스트
+
+```bash
+npm test
+```
 
 ## VSIX 패키징
 

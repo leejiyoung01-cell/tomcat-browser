@@ -61,6 +61,17 @@ npm run package
 code --install-extension tomcat-browser-0.1.0.vsix
 ```
 
+## 다른 PC에서 설치
+
+Git에서 최신 변경을 받은 뒤 저장소 루트에 있는 VSIX 파일을 바로 설치할 수 있습니다.
+
+```bash
+git pull
+code --install-extension tomcat-browser-0.1.0.vsix
+```
+
+GitHub에서 저장소를 ZIP으로 내려받은 경우에도 압축을 푼 폴더에서 위 설치 명령을 실행할 수 있습니다.
+
 ## 워크스페이스 오류가 발생할 때
 
 `워크스페이스를 먼저 열어야 합니다` 메시지가 나오면 Extension Development Host 창에서

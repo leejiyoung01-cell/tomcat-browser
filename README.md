@@ -34,6 +34,10 @@ WebContent/htmlcss/jquery02.jsp
 4. JSP 파일을 열고 `Ctrl+Alt+T`를 누릅니다.
 
 또는 명령 팔레트에서 `Tomcat Browser: Open Current JSP Page`를 실행합니다.
+기본 PC 브라우저로 열려면 `Tomcat Browser: Open Current JSP Page in External Browser`를 실행합니다.
+외부 브라우저 명령은 OS 기본 브라우저를 사용하며, Chrome/Edge를 직접 선택하는 기능은 아닙니다.
+JSP 또는 CSS를 저장하면 이전에 명령으로 열린 Simple Browser와 외부 기본 브라우저를 자동으로 갱신합니다.
+외부 기본 브라우저의 기존 탭 재사용 및 새로고침은 OS/브라우저 동작에 따라 보장되지 않을 수 있습니다.
 
 ## 테스트
 

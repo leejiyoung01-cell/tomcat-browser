@@ -19,7 +19,12 @@
     "commands": [
       {
         "command": "tomcatBrowser.openCurrentPage",
-        "title": "Tomcat Browser: Open Current JSP Page"
+        "title": "Tomcat Browser: Open Current JSP Page",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tomcatBrowser.openCurrentPageExternal",
+        "title": "Tomcat Browser: Open Current JSP Page in External Browser"
       }
     ],
     "keybindings": [
@@ -34,6 +39,13 @@
         {
           "command": "tomcatBrowser.openCurrentPage",
           "when": "resourceExtname == .jsp && editorTextFocus",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "tomcatBrowser.openCurrentPage",
+          "when": "resourceExtname == .jsp",
           "group": "navigation"
         }
       ]

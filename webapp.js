@@ -16,14 +16,35 @@ function isDirectory(folderPath) {
   }
 }
 
+function isWithinRoot(root, candidate) {
+  const relativePath = path.relative(root, candidate);
+  return (
+    relativePath === "" ||
+    (relativePath !== ".." &&
+      !relativePath.startsWith(`..${path.sep}`) &&
+      !path.isAbsolute(relativePath))
+  );
+}
+
 function resolveWebappRoot(workspaceRoot, configuredPath) {
   const trimmedPath =
     typeof configuredPath === "string" ? configuredPath.trim() : "";
 
   if (trimmedPath) {
+    if (path.isAbsolute(trimmedPath)) {
+      return null;
+    }
+
+    const root = path.resolve(workspaceRoot, trimmedPath);
+    if (!isWithinRoot(path.resolve(workspaceRoot), root) || !isDirectory(root)) {
+      return null;
+    }
+
+    const pathLabel =
+      path.relative(workspaceRoot, root).split(path.sep).join("/") || ".";
     return {
-      root: path.resolve(workspaceRoot, trimmedPath),
-      pathLabel: trimmedPath,
+      root,
+      pathLabel,
       isAuto: false
     };
   }

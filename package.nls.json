@@ -1,0 +1,10 @@
+{
+  "extension.displayName": "Tomcat Browser",
+  "extension.description": "Open the active JSP page in VS Code's Simple Browser through a Tomcat URL.",
+  "command.openCurrentPage": "Tomcat Browser: Open Current JSP Page",
+  "command.openCurrentPageExternal": "Tomcat Browser: Open Current JSP Page in External Browser",
+  "configuration.title": "Tomcat Browser",
+  "configuration.baseUrl.description": "Tomcat server base URL.",
+  "configuration.contextPath.description": "Tomcat context path. Leave empty to use the workspace root folder name.",
+  "configuration.webappPath.description": "Web application directory relative to the workspace root. Leave empty to auto-detect src/main/webapp or WebContent."
+}

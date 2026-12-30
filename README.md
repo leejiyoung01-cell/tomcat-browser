@@ -2,6 +2,10 @@
 
 현재 편집 중인 파일을 Tomcat URL로 변환해 VS Code의 Simple Browser에 여는 확장입니다.
 
+## 표시 언어
+
+명령 이름, 설정 설명, 오류 메시지는 VS Code 표시 언어에 맞춰 표시합니다. 한국어 환경에서는 한국어를 사용하고, 그 외의 환경에서는 영어를 사용합니다. 표시 언어는 VS Code의 `Configure Display Language` 명령에서 바꿀 수 있습니다.
+
 ## 요구 사항
 
 - VS Code 1.80 이상
@@ -36,8 +40,8 @@ WebContent/htmlcss/jquery02.jsp
 또는 명령 팔레트에서 `Tomcat Browser: Open Current JSP Page`를 실행합니다.
 기본 PC 브라우저로 열려면 `Tomcat Browser: Open Current JSP Page in External Browser`를 실행합니다.
 외부 브라우저 명령은 OS 기본 브라우저를 사용하며, Chrome/Edge를 직접 선택하는 기능은 아닙니다.
-JSP 또는 CSS를 저장하면 이전에 명령으로 열린 Simple Browser와 외부 기본 브라우저를 자동으로 갱신합니다.
-외부 기본 브라우저의 기존 탭 재사용 및 새로고침은 OS/브라우저 동작에 따라 보장되지 않을 수 있습니다.
+마지막으로 연 웹앱 안의 JSP 또는 CSS를 저장하면 Simple Browser 페이지를 다시 엽니다. 외부 브라우저는 저장 시 자동으로 갱신되지 않습니다.
+
 
 ## 테스트
 

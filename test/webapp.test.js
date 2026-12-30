@@ -15,6 +15,7 @@ try {
     recursive: true
   });
   fs.mkdirSync(path.join(workspaceRoot, "WebContent"));
+  fs.mkdirSync(path.join(workspaceRoot, "public"));
 
   const preferred = resolveWebappRoot(workspaceRoot, "");
   assert.equal(preferred.pathLabel, "src/main/webapp");
@@ -32,6 +33,10 @@ try {
   assert.equal(custom.pathLabel, "public");
   assert.equal(custom.root, path.join(workspaceRoot, "public"));
   assert.equal(custom.isAuto, false);
+
+  assert.equal(resolveWebappRoot(workspaceRoot, "missing"), null);
+  assert.equal(resolveWebappRoot(workspaceRoot, "../outside"), null);
+  assert.equal(resolveWebappRoot(workspaceRoot, path.join(workspaceRoot, "public")), null);
 
   fs.rmSync(path.join(workspaceRoot, "WebContent"), {
     recursive: true,

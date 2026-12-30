@@ -1,0 +1,10 @@
+{
+  "extension.displayName": "Tomcat 브라우저",
+  "extension.description": "현재 JSP 페이지를 Tomcat URL로 변환해 VS Code Simple Browser에서 엽니다.",
+  "command.openCurrentPage": "Tomcat 브라우저: 현재 JSP 페이지 열기",
+  "command.openCurrentPageExternal": "Tomcat 브라우저: 현재 JSP 페이지를 외부 브라우저에서 열기",
+  "configuration.title": "Tomcat 브라우저",
+  "configuration.baseUrl.description": "Tomcat 서버의 기본 URL입니다.",
+  "configuration.contextPath.description": "Tomcat 컨텍스트 경로입니다. 비워 두면 워크스페이스 루트 폴더 이름을 사용합니다.",
+  "configuration.webappPath.description": "워크스페이스 루트 기준 웹 애플리케이션 폴더입니다. 비워 두면 src/main/webapp 또는 WebContent를 자동으로 찾습니다."
+}

@@ -1,7 +1,7 @@
 {
   "name": "tomcat-browser",
-  "displayName": "Tomcat Browser",
-  "description": "Open the active JSP file in VS Code's Simple Browser through a Tomcat URL.",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
   "version": "0.1.0",
   "publisher": "local",
   "repository": {
@@ -19,19 +19,19 @@
     "commands": [
       {
         "command": "tomcatBrowser.openCurrentPage",
-        "title": "Tomcat Browser: Open Current JSP Page",
+        "title": "%command.openCurrentPage%",
         "icon": "$(play)"
       },
       {
         "command": "tomcatBrowser.openCurrentPageExternal",
-        "title": "Tomcat Browser: Open Current JSP Page in External Browser"
+        "title": "%command.openCurrentPageExternal%"
       }
     ],
     "keybindings": [
       {
         "command": "tomcatBrowser.openCurrentPage",
         "key": "ctrl+alt+t",
-        "when": "editorTextFocus"
+        "when": "editorTextFocus && resourceExtname == .jsp"
       }
     ],
     "menus": {
@@ -51,22 +51,22 @@
       ]
     },
     "configuration": {
-      "title": "Tomcat Browser",
+      "title": "%configuration.title%",
       "properties": {
         "tomcatBrowser.baseUrl": {
           "type": "string",
           "default": "http://localhost:8080",
-          "description": "Tomcat server base URL."
+          "description": "%configuration.baseUrl.description%"
         },
         "tomcatBrowser.contextPath": {
           "type": "string",
           "default": "",
-          "description": "Tomcat context path. Leave empty to use the workspace root folder name."
+          "description": "%configuration.contextPath.description%"
         },
         "tomcatBrowser.webappPath": {
           "type": "string",
           "default": "",
-          "description": "Web application directory relative to the workspace root. Leave empty to auto-detect src/main/webapp or WebContent."
+          "description": "%configuration.webappPath.description%"
         }
       }
     }
@@ -76,6 +76,11 @@
     "package": "vsce package"
   },
   "devDependencies": {
-    "@vscode/vsce": "^3.6.2"
+    "@vscode/vsce": "4.1.1"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.31"
+    }
   }
 }

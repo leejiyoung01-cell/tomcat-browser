@@ -3,6 +3,7 @@
 const path = require("path");
 const vscode = require("vscode");
 const { buildTomcatUrl } = require("./url");
+const { resolveWebappRoot } = require("./webapp");
 
 function activate(context) {
   const disposable = vscode.commands.registerCommand(
@@ -28,8 +29,20 @@ function activate(context) {
       const configuredContextPath = config.get("contextPath", "");
       const contextPath =
         configuredContextPath.trim() || workspaceFolder.name;
-      const webappPath = config.get("webappPath", "src/main/webapp");
-      const webappRoot = path.resolve(workspaceFolder.uri.fsPath, webappPath);
+      const webapp = resolveWebappRoot(
+        workspaceFolder.uri.fsPath,
+        config.get("webappPath", "")
+      );
+
+      if (!webapp) {
+        vscode.window.showErrorMessage(
+          "웹 애플리케이션 폴더를 찾을 수 없습니다. src/main/webapp 또는 WebContent 폴더가 필요합니다."
+        );
+        return;
+      }
+
+      const webappPath = webapp.pathLabel;
+      const webappRoot = webapp.root;
       const filePath = editor.document.uri.fsPath;
       const relativePath = path.relative(webappRoot, filePath);
 

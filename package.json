@@ -53,14 +53,14 @@
         },
         "tomcatBrowser.webappPath": {
           "type": "string",
-          "default": "src/main/webapp",
-          "description": "Web application directory relative to the workspace root."
+          "default": "",
+          "description": "Web application directory relative to the workspace root. Leave empty to auto-detect src/main/webapp or WebContent."
         }
       }
     }
   },
   "scripts": {
-    "test": "node test/url.test.js",
+    "test": "node test/url.test.js && node test/webapp.test.js",
     "package": "vsce package"
   },
   "devDependencies": {

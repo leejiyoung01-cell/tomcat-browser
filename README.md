@@ -10,7 +10,8 @@
 
 ## 동작
 
-워크스페이스 루트의 `src/main/webapp` 아래 파일을 다음 URL로 엽니다.
+워크스페이스 루트의 `src/main/webapp` 또는 `WebContent` 아래 파일을 다음 URL로 엽니다.
+`tomcatBrowser.webappPath`가 비어 있으면 `src/main/webapp`을 먼저 찾고, 없으면 `WebContent`를 찾습니다.
 
 ```text
 http://localhost:8080/testjsp/<webapp-relative-path>
@@ -19,7 +20,7 @@ http://localhost:8080/testjsp/<webapp-relative-path>
 예:
 
 ```text
-src/main/webapp/htmlcss/jquery02.jsp
+WebContent/htmlcss/jquery02.jsp
 → http://localhost:8080/testjsp/htmlcss/jquery02.jsp
 ```
 
@@ -68,4 +69,4 @@ code --install-extension tomcat-browser-0.1.0.vsix
 
 - `tomcatBrowser.baseUrl`: 기본값 `http://localhost:8080`
 - `tomcatBrowser.contextPath`: 기본값 빈 문자열. 빈 문자열이면 워크스페이스 루트 폴더명이 컨텍스트 경로로 사용됩니다.
-- `tomcatBrowser.webappPath`: 기본값 `src/main/webapp`
+- `tomcatBrowser.webappPath`: 기본값 빈 문자열. 빈 문자열이면 `src/main/webapp`을 먼저 찾고, 없으면 `WebContent`를 사용합니다. 값을 지정하면 지정한 워크스페이스 상대 경로를 사용합니다.

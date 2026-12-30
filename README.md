@@ -18,17 +18,17 @@
 `tomcatBrowser.webappPath`가 비어 있으면 `src/main/webapp`을 먼저 찾고, 없으면 `WebContent`를 찾습니다.
 
 ```text
-http://localhost:8080/testjsp/<webapp-relative-path>
+http://localhost:8080/<context-path>/<webapp-relative-path>
 ```
 
 예:
 
 ```text
-WebContent/htmlcss/jquery02.jsp
-→ http://localhost:8080/testjsp/htmlcss/jquery02.jsp
+WebContent/pages/index.jsp
+→ http://localhost:8080/<context-path>/pages/index.jsp
 ```
 
-위 예시의 `testjsp`는 워크스페이스 루트 폴더명입니다. `tomcatBrowser.contextPath` 설정을 비워 두면 폴더명이 컨텍스트 경로로 사용되고, 값을 지정하면 그 값이 사용됩니다.
+`<context-path>`는 Tomcat 컨텍스트 경로입니다. `tomcatBrowser.contextPath` 설정을 비워 두면 워크스페이스 루트 폴더명이 사용되고, 값을 지정하면 그 값이 사용됩니다.
 
 ## 실행
 
@@ -79,7 +79,7 @@ GitHub에서 저장소를 ZIP으로 내려받은 경우에도 압축을 푼 폴�
 ## 워크스페이스 오류가 발생할 때
 
 `워크스페이스를 먼저 열어야 합니다` 메시지가 나오면 Extension Development Host 창에서
-`파일 > 폴더 열기`로 `testjsp` 폴더를 연 뒤 다시 실행합니다.
+`파일 > 폴더 열기`로 JSP 프로젝트 폴더를 연 뒤 다시 실행합니다.
 
 확장은 현재 편집 파일의 워크스페이스를 먼저 찾고, 찾지 못하면 첫 번째 열린
 워크스페이스 폴더를 사용합니다.

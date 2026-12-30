@@ -40,7 +40,7 @@ WebContent/pages/index.jsp
 또는 명령 팔레트에서 `Tomcat Browser: Open Current JSP Page`를 실행합니다.
 기본 PC 브라우저로 열려면 `Tomcat Browser: Open Current JSP Page in External Browser`를 실행합니다.
 외부 브라우저 명령은 OS 기본 브라우저를 사용하며, Chrome/Edge를 직접 선택하는 기능은 아닙니다.
-마지막으로 연 웹앱 안의 JSP 또는 CSS를 저장하면 Simple Browser 페이지를 다시 엽니다. 외부 브라우저는 저장 시 자동으로 갱신되지 않습니다.
+마지막으로 연 웹앱 안의 JSP, CSS, JS 또는 HTML을 저장하면 Simple Browser 페이지를 다시 엽니다. 외부 브라우저는 저장 시 자동으로 갱신되지 않습니다.
 
 
 ## 테스트
@@ -67,14 +67,11 @@ code --install-extension tomcat-browser-0.1.0.vsix
 
 ## 다른 PC에서 설치
 
-Git에서 최신 변경을 받은 뒤 저장소 루트에 있는 VSIX 파일을 바로 설치할 수 있습니다.
+GitHub Releases에서 최신 VSIX를 내려받은 뒤 설치합니다.
 
 ```bash
-git pull
-code --install-extension tomcat-browser-0.1.0.vsix
+code --install-extension tomcat-browser-<version>.vsix
 ```
-
-GitHub에서 저장소를 ZIP으로 내려받은 경우에도 압축을 푼 폴더에서 위 설치 명령을 실행할 수 있습니다.
 
 ## 워크스페이스 오류가 발생할 때
 
@@ -87,5 +84,5 @@ GitHub에서 저장소를 ZIP으로 내려받은 경우에도 압축을 푼 폴�
 ## 설정
 
 - `tomcatBrowser.baseUrl`: 기본값 `http://localhost:8080`
-- `tomcatBrowser.contextPath`: 기본값 빈 문자열. 빈 문자열이면 워크스페이스 루트 폴더명이 컨텍스트 경로로 사용됩니다.
+- `tomcatBrowser.contextPath`: 기본값 빈 문자열. 빈 문자열이면 Maven `pom.xml`의 프로젝트 `artifactId`, Gradle `archivesName`, 워크스페이스 루트 폴더명 순서로 컨텍스트 경로를 찾습니다.
 - `tomcatBrowser.webappPath`: 기본값 빈 문자열. 빈 문자열이면 `src/main/webapp`을 먼저 찾고, 없으면 `WebContent`를 사용합니다. 값을 지정하면 지정한 워크스페이스 상대 경로를 사용합니다.

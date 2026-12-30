@@ -17,19 +17,34 @@ function normalizeBaseUrl(baseUrl) {
   try {
     parsedUrl = new URL(baseUrl);
   } catch {
-    throw new TypeError("Tomcat base URL must be a valid absolute URL.");
+    const error = new TypeError(
+      "Tomcat base URL must be a valid absolute URL."
+    );
+    error.code = "INVALID_BASE_URL";
+    throw error;
   }
 
   if (
-    !["http:", "https:"].includes(parsedUrl.protocol) ||
+    !["http:", "https:"].includes(parsedUrl.protocol)
+  ) {
+    const error = new TypeError(
+      "Tomcat base URL must use HTTP or HTTPS."
+    );
+    error.code = "INVALID_BASE_URL_PROTOCOL";
+    throw error;
+  }
+
+  if (
     parsedUrl.username ||
     parsedUrl.password ||
     parsedUrl.search ||
     parsedUrl.hash
   ) {
-    throw new TypeError(
+    const error = new TypeError(
       "Tomcat base URL must use HTTP or HTTPS and cannot include credentials, a query, or a fragment."
     );
+    error.code = "INVALID_BASE_URL_PARTS";
+    throw error;
   }
 
   const basePath = parsedUrl.pathname.replace(/\/+$/g, "");

@@ -4,6 +4,21 @@ const path = require("path");
 const vscode = require("vscode");
 const { buildTomcatUrl } = require("./url");
 const { resolveWebappRoot } = require("./webapp");
+const { resolveContextPath } = require("./context");
+
+function toErrorMessage(error) {
+  if (error instanceof Error) {
+    return error.message;
+  }
+  if (
+    error &&
+    typeof error === "object" &&
+    typeof error.message === "string"
+  ) {
+    return error.message;
+  }
+  return String(error);
+}
 
 const isKorean = vscode.env.language.toLowerCase().startsWith("ko");
 const messages = isKorean
@@ -12,22 +27,40 @@ const messages = isKorean
       notJsp: "현재 파일은 JSP 파일이 아닙니다.",
       noWorkspace: "먼저 워크스페이스 폴더를 열어 주세요.",
       noWebapp: "웹 애플리케이션 폴더를 찾을 수 없습니다. src/main/webapp 또는 WebContent 폴더가 필요합니다.",
-      invalidBaseUrl: "Tomcat 기본 URL은 http:// 또는 https://로 시작하는 올바른 URL이어야 합니다. 쿼리, 프래그먼트, 사용자 정보는 사용할 수 없습니다.",
+      invalidBaseUrl: (code) => {
+        if (code === "INVALID_BASE_URL") {
+          return "tomcatBrowser.baseUrl 설정은 유효한 절대 URL이어야 합니다.";
+        }
+        if (code === "INVALID_BASE_URL_PROTOCOL") {
+          return "tomcatBrowser.baseUrl 설정은 http:// 또는 https://로 시작해야 합니다.";
+        }
+        return "tomcatBrowser.baseUrl 설정에는 쿼리, 프래그먼트 또는 사용자 정보를 사용할 수 없습니다.";
+      },
       outsideWebapp: (folder) => `현재 파일은 ${folder} 폴더 안에 있어야 합니다.`,
-      simpleBrowserFailed: (error) => `Simple Browser를 열지 못했습니다: ${error.message}`,
+      simpleBrowserFailed: (error) => `Simple Browser를 열지 못했습니다: ${toErrorMessage(error)}`,
       externalBrowserFailed: "외부 브라우저를 열지 못했습니다. 기본 브라우저 설정을 확인해 주세요.",
-      simpleBrowserRefreshFailed: (error) => `Simple Browser 자동 새로고침에 실패했습니다: ${error.message}`
+      simpleBrowserRefreshFailed: (error) => `Simple Browser 자동 새로고침에 실패했습니다: ${toErrorMessage(error)}`,
+      contextReadFailed: (error) => `Maven/Gradle 프로젝트 정보를 읽지 못했습니다: ${toErrorMessage(error)}`
     }
   : {
       noFile: "There is no active file to open.",
       notJsp: "The current file is not a JSP file.",
       noWorkspace: "Open a workspace folder first.",
       noWebapp: "Could not find the web application folder. Add src/main/webapp or WebContent.",
-      invalidBaseUrl: "Tomcat base URL must be a valid http:// or https:// URL without a query, fragment, or credentials.",
+      invalidBaseUrl: (code) => {
+        if (code === "INVALID_BASE_URL") {
+          return "The tomcatBrowser.baseUrl setting must be a valid absolute URL.";
+        }
+        if (code === "INVALID_BASE_URL_PROTOCOL") {
+          return "The tomcatBrowser.baseUrl setting must start with http:// or https://.";
+        }
+        return "The tomcatBrowser.baseUrl setting cannot contain a query, fragment, or credentials.";
+      },
       outsideWebapp: (folder) => `The current file must be inside the ${folder} folder.`,
-      simpleBrowserFailed: (error) => `Could not open Simple Browser: ${error.message}`,
+      simpleBrowserFailed: (error) => `Could not open Simple Browser: ${toErrorMessage(error)}`,
       externalBrowserFailed: "Could not open the external browser. Check your default browser settings.",
-      simpleBrowserRefreshFailed: (error) => `Simple Browser refresh failed: ${error.message}`
+      simpleBrowserRefreshFailed: (error) => `Simple Browser refresh failed: ${toErrorMessage(error)}`,
+      contextReadFailed: (error) => `Could not read Maven/Gradle project metadata: ${toErrorMessage(error)}`
     };
 
 function getCurrentPageUrl(documentUri) {
@@ -55,7 +88,17 @@ function getCurrentPageUrl(documentUri) {
 
   const config = vscode.workspace.getConfiguration("tomcatBrowser");
   const configuredContextPath = config.get("contextPath", "");
-  const contextPath = configuredContextPath.trim() || workspaceFolder.name;
+  let contextPath;
+  try {
+    contextPath = resolveContextPath(
+      workspaceFolder.uri.fsPath,
+      configuredContextPath,
+      workspaceFolder.name
+    );
+  } catch (error) {
+    vscode.window.showErrorMessage(messages.contextReadFailed(error));
+    return null;
+  }
   const webapp = resolveWebappRoot(
     workspaceFolder.uri.fsPath,
     config.get("webappPath", "")
@@ -89,8 +132,10 @@ function getCurrentPageUrl(documentUri) {
       }),
       webappRoot
     };
-  } catch {
-    vscode.window.showErrorMessage(messages.invalidBaseUrl);
+  } catch (error) {
+    vscode.window.showErrorMessage(
+      messages.invalidBaseUrl(error.code)
+    );
     return null;
   }
 }
@@ -131,7 +176,7 @@ function activate(context) {
         }
       } catch (error) {
         vscode.window.showErrorMessage(
-          `${messages.externalBrowserFailed} ${error.message}`
+          `${messages.externalBrowserFailed} ${toErrorMessage(error)}`
         );
         return;
       }
@@ -143,7 +188,7 @@ function activate(context) {
   const onDidSaveTextDocument = vscode.workspace.onDidSaveTextDocument(
     async (document) => {
       const savedPath = path.resolve(document.uri.fsPath);
-      if (!/\.(?:jsp|css)$/i.test(savedPath)) {
+      if (!/\.(?:jsp|css|js|mjs|cjs|html?|xhtml)$/i.test(savedPath)) {
         return;
       }
 
@@ -176,11 +221,14 @@ function activate(context) {
     openInExternalBrowser,
     onDidSaveTextDocument
   );
+
+  return module.exports;
 }
 
 function deactivate() {}
 
 module.exports = {
   activate,
-  deactivate
+  deactivate,
+  getCurrentPageUrl
 };
